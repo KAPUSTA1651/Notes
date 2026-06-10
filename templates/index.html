@@ -3,8 +3,32 @@
 <head>
     <title>FastAPI App</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <ul>
+    {% for note_id, note_data in notes.items() %}
+        <li>
+            <h3>{{ note_data.title }}</h3>
+            <p>{{ note_data.description }}</p>
+            <p>Статус: {{ 'Выполнено' if note_data.status else 'Не выполнено' }}</p>
+            <p><small>Создано: {{ note_data.created_at }}</small></p>
+        </li>
+    {% else %}
+        <li>Задач пока нет.</li>
+    {% endfor %}
+    </ul>
 </head>
 <body>
+    <form id="taskForm">
+        <label for="title">Заголовок:</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+        
+        <label for="description">Описание:</label><br>
+        <textarea id="description" name="description" required></textarea><br><br>
+        
+        <button type="submit">Добавить задачу</button>
+    </form>
+
+    <div id="resultMessage"></div>
+    
     <h1>Hello, FastAPI!</h1>
     <button id="myButton">Click me</button>
     
